@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CODEC ROL v6.2 // PLATAFORMA PRIVADA</title>
+  <title>CODEC ROL v6.3 // PLATAFORMA PRIVADA</title>
   <style>
     :root {
       --bg: #000000;
@@ -353,6 +353,68 @@
     .tag.del { border-color: var(--danger); color: var(--danger); }
     .recording { background: var(--danger) !important; color: #000 !important; border-color: var(--danger) !important; }
     .selector-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    /* Scrollbars personalizados estilo CRT Codec */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--fg-dim) #010603;
+    }
+    *::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    *::-webkit-scrollbar-track {
+      background: #010603;
+      border-left: 1px solid #00ff6622;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: #00aa4488;
+      border: 1px solid var(--fg);
+      box-shadow: inset 0 0 6px #00ff6655;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--fg);
+      box-shadow: 0 0 8px #00ff66aa;
+    }
+    *::-webkit-scrollbar-corner {
+      background: #010603;
+    }
+
+    /* Pestañas estilo navegador para Campaña */
+    .campaign-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0;
+      flex-wrap: wrap;
+    }
+    .campaign-tab {
+      border: 1px solid var(--border);
+      border-bottom: none;
+      background: #020804;
+      color: var(--fg-dim);
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      position: relative;
+      top: 1px;
+      transition: 0.12s;
+    }
+    .campaign-tab:hover {
+      color: #000;
+      background: var(--fg-dim);
+    }
+    .campaign-tab.active {
+      background: var(--panel-2);
+      color: var(--fg);
+      border-color: var(--fg);
+      border-bottom: 2px solid var(--panel-2);
+      font-weight: bold;
+      box-shadow: 0 -2px 10px #00ff6633;
+    }
+
   </style>
 </head>
 <body>
@@ -362,7 +424,7 @@
     <div class="card login-card">
       <div class="brand">
         <span>CODEC ROL</span>
-        <span class="badge">v6.2</span>
+        <span class="badge">v6.3</span>
       </div>
 
       <div class="tabs">
@@ -409,7 +471,7 @@
   <div id="view-app" class="screen hidden">
     <div class="topbar">
       <div class="topbar-left">
-        <strong>CODEC ROL <span class="badge">v6.2</span></strong>
+        <strong>CODEC ROL <span class="badge">v6.3</span></strong>
         <span id="current-user-label" style="font-size:0.84rem; color:var(--fg-dim);"></span>
       </div>
       <div class="topbar-right">
@@ -522,6 +584,13 @@
         </div>
       </div>
 
+      <div id="campaign-browser-tabs" class="campaign-tabs hidden">
+        <button type="button" class="campaign-tab" data-camp-tab="main">1) ROLEO</button>
+        <button type="button" class="campaign-tab" data-camp-tab="dice">2) DADOS Y EFECTOS</button>
+        <button type="button" class="campaign-tab" data-camp-tab="status">3) ESTATUS Y HECHOS</button>
+        <button type="button" class="campaign-tab" data-camp-tab="secret">4) PRIVADO</button>
+      </div>
+
       <div class="chat-layout">
         <div>
           <div id="chat-room-box" class="chat-box"></div>
@@ -593,10 +662,10 @@
             <h4>ESTADÍSTICAS (BASE + MODS ADMIN + HERIDAS)</h4>
             <div id="char-stats-lock-note" style="font-size:0.74rem; color:var(--warn); margin-bottom:8px;"></div>
             <div class="stats-grid">
-              <div class="field"><label>FUE</label><input id="stat-fue" type="number" /></div>
-              <div class="field"><label>DES</label><input id="stat-des" type="number" /></div>
-              <div class="field"><label>INT</label><input id="stat-int" type="number" /></div>
-              <div class="field"><label>CAR</label><input id="stat-car" type="number" /></div>
+              <div class="field"><label>FUE</label><input id="stat-fue" type="number" min="1" max="30" /></div>
+              <div class="field"><label>DES</label><input id="stat-des" type="number" min="1" max="30" /></div>
+              <div class="field"><label>INT</label><input id="stat-int" type="number" min="1" max="30" /></div>
+              <div class="field"><label>CAR</label><input id="stat-car" type="number" min="1" max="30" /></div>
             </div>
             <div id="char-effective-stats" style="font-size:0.8rem; margin-top:6px;"></div>
           </div>
@@ -669,6 +738,16 @@
                 <input id="adm-hp-input" type="number" min="0" max="20" style="width:90px;" />
                 <button type="button" id="btn-adm-set-hp">Aplicar HP</button>
               </div>
+            </div>
+            <div class="field">
+              <label>Stats base (1 a 30 — solo Admin)</label>
+              <div class="stats-grid">
+                <div class="field"><label>FUE</label><input id="adm-base-fue" type="number" min="1" max="30" value="10" /></div>
+                <div class="field"><label>DES</label><input id="adm-base-des" type="number" min="1" max="30" value="10" /></div>
+                <div class="field"><label>INT</label><input id="adm-base-int" type="number" min="1" max="30" value="10" /></div>
+                <div class="field"><label>CAR</label><input id="adm-base-car" type="number" min="1" max="30" value="10" /></div>
+              </div>
+              <button type="button" id="btn-adm-save-base" style="margin-top:6px;">Guardar Stats Base</button>
             </div>
             <div class="field">
               <label>Ajuste arbitrario de Stats (sumar o restar)</label>
@@ -980,14 +1059,19 @@
       return { label: "TOCANDO EL ARPA", color: "#ff3344", pct, woundDebuff: -4 };
     }
 
+    function clampStat(val) {
+      return Math.max(1, Math.min(30, Math.round(Number(val) || 1)));
+    }
+
     function getEffectiveStats(char) {
       const hs = getHealthState(char.hp, char.maxHp);
       const out = { ...char.baseStats };
       ["fue", "des", "int", "car"].forEach(s => {
-        out[s] = (Number(char.baseStats[s]) || 0) + (Number(char.adminMods[s]) || 0) + hs.woundDebuff;
+        let total = (Number(char.baseStats[s]) || 1) + (Number(char.adminMods[s]) || 0) + hs.woundDebuff;
         char.traits.forEach(t => {
-          if (t.stat === s || t.stat === "all") out[s] += Number(t.val) || 0;
+          if (t.stat === s || t.stat === "all") total += Number(t.val) || 0;
         });
+        out[s] = clampStat(total);
       });
       return out;
     }
@@ -1112,10 +1196,22 @@
       document.getElementById("campaign-info-extra").textContent = state.campaignInfoExtra;
     }
 
+    function updateCampaignTabsUI() {
+      const tabsEl = document.getElementById("campaign-browser-tabs");
+      const isCampaignRoom = ["main", "dice", "status", "secret"].includes(activeRoomKey);
+      tabsEl.classList.toggle("hidden", !isCampaignRoom);
+      if (isCampaignRoom) {
+        tabsEl.querySelectorAll(".campaign-tab").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.campTab === activeRoomKey);
+        });
+      }
+    }
+
     function openChatRoom(key, title, backTo) {
       activeRoomKey = key;
       document.getElementById("active-room-title").textContent = title;
       document.getElementById("secret-user-selector-wrap").classList.add("hidden");
+      updateCampaignTabsUI();
       navigate("chat-room", backTo);
       renderActiveChat();
     }
@@ -1131,6 +1227,7 @@
         const players = Object.keys(state.users).filter(u => state.users[u].role !== "admin");
         sel.innerHTML = players.length ? players.map(u => `<option value="${u}">${u}</option>`).join("") : `<option value="">(Sin jugadores)</option>`;
       }
+      updateCampaignTabsUI();
       navigate("chat-room", "campana-menu");
       renderActiveChat();
     }
@@ -1273,15 +1370,16 @@
       document.getElementById("char-hp-visual").innerHTML = renderHpBarHTML(c.hp, c.maxHp);
       document.getElementById("char-status-text").innerHTML = `Estado actual: <strong style="color:${hs.color}">${hs.label}</strong> ${hs.woundDebuff ? `(Debuff por heridas: ${hs.woundDebuff} a todas las stats)` : ""}`;
 
+      const isAdmin = state.users[currentUser].role === "admin";
       ["fue", "des", "int", "car"].forEach(s => {
         const inp = document.getElementById("stat-" + s);
-        inp.value = c.baseStats[s];
-        inp.disabled = c.statsLocked && state.users[currentUser].role !== "admin";
+        inp.value = clampStat(c.baseStats[s]);
+        inp.disabled = !isAdmin;
       });
 
-      document.getElementById("char-stats-lock-note").textContent = c.statsLocked
-        ? "🔒 Estadísticas base bloqueadas. Solo el Admin puede modificarlas."
-        : "Definí tus estadísticas iniciales una única vez y guardá la ficha.";
+      document.getElementById("char-stats-lock-note").textContent = isAdmin
+        ? "👑 Como Admin podés asignar las stats base (mínimo 1, máximo 30)."
+        : "🔒 Solo el Admin puede asignar o modificar tus estadísticas (rango: 1 a 30).";
 
       const eff = getEffectiveStats(c);
       document.getElementById("char-effective-stats").innerHTML = `Efectivas ahora → <strong>FUE ${eff.fue} | DES ${eff.des} | INT ${eff.int} | CAR ${eff.car}</strong>`;
@@ -1334,7 +1432,10 @@
       gSel.value = c.subgroup || "Sin asignar";
 
       document.getElementById("adm-hp-input").value = c.hp;
-      ["fue", "des", "int", "car"].forEach(s => document.getElementById("adm-mod-" + s).value = c.adminMods[s] || 0);
+      ["fue", "des", "int", "car"].forEach(s => {
+        document.getElementById("adm-base-" + s).value = clampStat(c.baseStats[s]);
+        document.getElementById("adm-mod-" + s).value = c.adminMods[s] || 0;
+      });
 
       document.getElementById("adm-traits-list").innerHTML = c.traits.length
         ? c.traits.map(t => `<span class="trait-pill">${escapeHtml(t.name)} (${t.stat.toUpperCase()} ${t.val >= 0 ? "+" + t.val : t.val}) <button type="button" class="icon-btn danger" data-rm-trait="${t.id}">✖</button></span>`).join("")
@@ -1369,6 +1470,18 @@
       document.querySelectorAll("[data-action='logout']").forEach(b => b.addEventListener("click", logout));
       document.querySelectorAll("[data-action='secret']").forEach(b => b.addEventListener("click", openSecretChannel));
       document.getElementById("secret-user-select").addEventListener("change", renderActiveChat);
+      const CAMPAIGN_TAB_TITLES = {
+        main: "CAMPAÑA // VENTANA PRINCIPAL",
+        dice: "CAMPAÑA // DADOS Y EFECTOS",
+        status: "CAMPAÑA // ESTATUS Y HECHOS"
+      };
+      document.querySelectorAll("[data-camp-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.campTab;
+          if (tab === "secret") openSecretChannel();
+          else openChatRoom(tab, CAMPAIGN_TAB_TITLES[tab], "campana-menu");
+        });
+      });
 
       document.getElementById("btn-send-room").addEventListener("click", () => sendRoomMessage());
       document.getElementById("input-chat-room").addEventListener("keydown", e => { if (e.key === "Enter") sendRoomMessage(); });
@@ -1390,12 +1503,20 @@
         const c = state.users[u].character;
         c.hp = Math.max(0, Math.min(20, c.hp + delta));
         const hs = getHealthState(c.hp, c.maxHp);
+        const evMsg = {
+          id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          author: currentUser,
+          time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }),
+          type: "text",
+          text: `[SISTEMA // ${delta >= 0 ? "CURACIÓN" : "DAÑO"}] ${c.name}: ${delta >= 0 ? "+" : ""}${delta} HP (${reason}) → ${c.hp}/20 HP [${hs.label}]`,
+          edited: false
+        };
+        if (!state.chats.dice) state.chats.dice = [];
+        state.chats.dice.push(evMsg);
+        logAudit("dice", "NUEVO", evMsg);
         saveDB();
         document.getElementById("modal-hp-event").classList.add("hidden");
-        sendRoomMessage({
-          type: "text",
-          text: `[SISTEMA // ${delta >= 0 ? "CURACIÓN" : "DAÑO"}] ${c.name}: ${delta >= 0 ? "+" : ""}${delta} HP (${reason}) → ${c.hp}/20 HP [${hs.label}]`
-        });
+        renderActiveChat();
       });
 
       document.querySelectorAll("[data-dice]").forEach(b => b.addEventListener("click", () => {
@@ -1498,8 +1619,8 @@
         c.fame = document.getElementById("char-fame").value;
         c.personality = document.getElementById("char-personality").value;
         c.inventory = document.getElementById("char-inventory").value;
-        if (!c.statsLocked || state.users[currentUser].role === "admin") {
-          ["fue", "des", "int", "car"].forEach(s => { c.baseStats[s] = parseInt(document.getElementById("stat-" + s).value, 10) || 10; });
+        if (state.users[currentUser].role === "admin") {
+          ["fue", "des", "int", "car"].forEach(s => { c.baseStats[s] = clampStat(document.getElementById("stat-" + s).value); });
           c.statsLocked = true;
         }
         saveDB();
@@ -1574,6 +1695,16 @@
         const u = document.getElementById("adm-char-select").value;
         const hp = Math.max(0, Math.min(20, parseInt(document.getElementById("adm-hp-input").value, 10) || 0));
         state.users[u].character.hp = hp;
+        saveDB(); loadAdminSelectedUser();
+      });
+
+      document.getElementById("btn-adm-save-base").addEventListener("click", () => {
+        const u = document.getElementById("adm-char-select").value;
+        if (!u || !state.users[u]) return;
+        ["fue", "des", "int", "car"].forEach(s => {
+          state.users[u].character.baseStats[s] = clampStat(document.getElementById("adm-base-" + s).value);
+        });
+        state.users[u].character.statsLocked = true;
         saveDB(); loadAdminSelectedUser();
       });
 

@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODEC ROL v5.0 // PLATAFORMA PRIVADA</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --panel: #040b06;
+      --panel-2: #07140b;
+      --fg: #00ff66;
+      --fg-dim: #00aa44;
+      --fg-soft: #00ff6633;
+      --danger: #ff4455;
+      --warn: #ffcc00;
+      --border: #00ff6666;
+      --font: "Courier New", Courier, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
+      text-shadow: 0 0 6px #00ff6644;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.16),
+        rgba(0, 0, 0, 0.16) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .hidden { display: none !important; }
+
+    button, input, textarea, select {
+      font-family: var(--font);
+      background: #020804;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: 0.15s;
+    }
+
+    button:hover {
+      background: var(--fg);
+      color: #000;
+      box-shadow: 0 0 10px #00ff6688;
+    }
+
+    button.danger { border-color: var(--danger); color: var(--danger); }
+    button.danger:hover { background: var(--danger); color: #000; }
+
+    button.warn { border-color: var(--warn); color: var(--warn); }
+    button.warn:hover { background: var(--warn); color: #000; }
+
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .center-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--fg);
+      box-shadow: 0 0 20px #00ff6622, inset 0 0 20px #00ff6611;
+      padding: 22px;
+      width: 100%;
+    }
+
+    .login-card { max-width: 430px; }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border: 1px solid var(--fg);
+      color: var(--fg);
+    }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tabs button { flex: 1; }
+    .tabs button.active { background: var(--fg); color: #000; }
+
+    .field { margin-bottom: 12px; display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.85rem; color: var(--fg-dim); }
+    .field input, .field textarea, .field select { width: 100%; }
+
+    .error-msg { color: var(--danger); font-size: 0.85rem; min-height: 18px; margin-top: 8px; }
+    .ok-msg { color: var(--fg); font-size: 0.85rem; min-height: 18px; margin-top: 8px; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .menu-btn {
+      text-align: left;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-btn strong { font-size: 1.02rem; }
+    .menu-btn span { font-size: 0.8rem; color: var(--fg-dim); text-transform: none; }
+    .menu-btn:hover span { color: #000; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .info-box {
+      border: 1px solid var(--border);
+      background: #020804;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .info-box h4 {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      color: var(--warn);
+    }
+
+    .info-box p {
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      color: var(--fg);
+    }
+
+    .chat-box {
+      border: 1px solid var(--border);
+      background: #010402;
+      height: 420px;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 82%;
+    }
+
+    .msg-row.left { align-self: flex-start; flex-direction: row; }
+    .msg-row.right { align-self: flex-end; flex-direction: row-reverse; }
+
+    .avatar-mini {
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      border: 1px solid var(--fg);
+      background: #051409;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: bold;
+      box-shadow: inset 0 0 12px #00ff6633;
+    }
+
+    .msg-bubble {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      padding: 10px 12px;
+      min-width: 190px;
+    }
+
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--fg-dim);
+      border-bottom: 1px dashed var(--fg-soft);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .msg-text {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-media img {
+      max-width: 260px;
+      max-height: 220px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      display: block;
+    }
+
+    .msg-media audio {
+      margin-top: 8px;
+      max-width: 260px;
+      height: 36px;
+    }
+
+    .msg-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      justify-content: flex-end;
+    }
+
+    .icon-btn {
+      padding: 2px 7px;
+      font-size: 0.85rem;
+      line-height: 1.2;
+    }
+
+    .chat-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chat-controls input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .avatar-preview {
+      width: 140px;
+      height: 140px;
+      border: 1px solid var(--fg);
+      background: #020904;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .archive-item {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .archive-item img {
+      max-width: 100%;
+      max-height: 260px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--fg);
+      box-shadow: 0 0 24px #00ff6644;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .audit-item {
+      border: 1px solid var(--fg-soft);
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      background: #020703;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 0.7rem;
+      border: 1px solid var(--fg);
+      margin-right: 6px;
+    }
+    .tag.edit { border-color: var(--warn); color: var(--warn); }
+    .tag.del { border-color: var(--danger); color: var(--danger); }
+
+    .recording {
+      background: var(--danger) !important;
+      color: #000 !important;
+      border-color: var(--danger) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN / REGISTRO -->
+  <div id="view-auth" class="center-wrap">
+    <div class="card login-card">
+      <div class="brand">
+        <span>CODEC ROL</span>
+        <span class="badge">v5.0</span>
+      </div>
+
+      <div class="tabs">
+        <button id="tab-login" class="active" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+        <button id="tab-register" onclick="switchAuthTab('register')">Registrarse</button>
+      </div>
+
+      <div id="form-login">
+        <div class="field">
+          <label>Usuario</label>
+          <input id="login-user" type="text" placeholder="Ej: admin" />
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <input id="login-pass" type="password" placeholder="••••••" />
+        </div>
+        <button style="width:100%" onclick="doLogin()">Entrar al sistema</button>
+        <div style="font-size:0.75rem; color:var(--fg-dim); margin-top:10px;">
+          Admin por defecto: <strong>admin</strong> / <strong>admin</strong>
+        </div>
+      </div>
+
+      <div id="form-register" class="hidden">
+        <div class="field">
+          <label>Código de invitación (autorizado por admin)</label>
+          <input id="reg-code" type="text" placeholder="CODEC-XXXX" />
+        </div>
+        <div class="field">
+          <label>Nombre de usuario</label>
+          <input id="reg-user" type="text" placeholder="Tu usuario" />
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <input id="reg-pass" type="password" placeholder="Tu contraseña" />
+        </div>
+        <button style="width:100%" onclick="doRegister()">Crear cuenta</button>
+      </div>
+
+      <div id="auth-msg" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- APP PRIVADA -->
+  <div id="view-app" class="screen hidden">
+    <div class="topbar">
+      <div class="topbar-left">
+        <strong>CODEC ROL <span class="badge">v5.0</span></strong>
+        <span id="current-user-label" style="font-size:0.85rem; color:var(--fg-dim);"></span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-back" class="hidden" onclick="goBack()">← Volver atrás</button>
+        <button onclick="openAccountModal()">Mi cuenta</button>
+        <button id="btn-admin-panel" class="warn hidden" onclick="navigate('admin')">Panel Admin</button>
+        <button class="danger" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <!-- MENU PRINCIPAL -->
+    <div id="sec-menu" class="card">
+      <div class="brand"><span>MENÚ PRINCIPAL</span><span class="badge">ACCESO PRIVADO</span></div>
+      <div class="menu-grid">
+        <button class="menu-btn" onclick="navigate('salas-menu')">
+          <strong>1) SALAS DE JUEGO</strong>
+          <span>Elegí entre el Menú de Campaña o las salas misceláneas.</span>
+        </button>
+        <button class="menu-btn" onclick="navigate('ooc')">
+          <strong>2) CHAT OOC</strong>
+          <span>Chat fuera de personaje con imágenes y notas de voz por micrófono.</span>
+        </button>
+        <button class="menu-btn" onclick="navigate('personaje')">
+          <strong>3) PERSONAJE</strong>
+          <span>Ficha editable: retrato, personalidad, rasgos/buffs, inventario, stats y estado.</span>
+        </button>
+        <button class="menu-btn" onclick="navigate('archivo')">
+          <strong>4) ARCHIVO</strong>
+          <span>Biblioteca privada con documentos e imágenes compartidos por el admin.</span>
+        </button>
+        <button class="menu-btn" onclick="logout()">
+          <strong>5) CERRAR SESIÓN</strong>
+          <span>Desconectarse y volver a la pantalla de acceso.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1A) MENÚ DE SALAS DE JUEGO (OPCIONES, NO PESTAÑAS) -->
+    <div id="sec-salas-menu" class="card hidden">
+      <div class="brand"><span>SALAS DE JUEGO</span><span class="badge">SELECCIONAR OPCIÓN</span></div>
+      <div class="menu-grid">
+        <button class="menu-btn" onclick="navigate('campana-menu')">
+          <strong>CAMPAÑA / TRAMA PRINCIPAL</strong>
+          <span>Info custom, reglas y las 4 ventanas (Principal, Dados/Efectos, Estatus/Hechos y Canal Secreto).</span>
+        </button>
+        <button class="menu-btn" onclick="openChatRoom('misc1', 'SALA MISCELÁNEA I', 'salas-menu')">
+          <strong>SALA MISCELÁNEA I</strong>
+          <span>Espacio libre de rol alternativo y escenas secundarias.</span>
+        </button>
+        <button class="menu-btn" onclick="openChatRoom('misc2', 'SALA MISCELÁNEA II', 'salas-menu')">
+          <strong>SALA MISCELÁNEA II</strong>
+          <span>Segundo canal libre de rol.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1B) MENÚ DE CAMPAÑA -->
+    <div id="sec-campana-menu" class="card hidden">
+      <div class="brand">
+        <span>MENÚ DE CAMPAÑA</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="main-room-status" class="badge"></span>
+          <button id="btn-toggle-main-room" class="warn hidden" onclick="toggleMainRoom()">Abrir/Cerrar</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-box">
+          <h4>INFO CUSTOM DE CAMPAÑA</h4>
+          <p id="campaign-info-custom"></p>
+          <button id="btn-edit-info1" class="hidden" style="margin-top:10px; padding:4px 8px; font-size:0.75rem;" onclick="editCampaignInfo(1)">✎ Editar info</button>
+        </div>
+        <div class="info-box">
+          <h4>INFORMACIÓN / REGLAS</h4>
+          <p id="campaign-info-extra"></p>
+          <button id="btn-edit-info2" class="hidden" style="margin-top:10px; padding:4px 8px; font-size:0.75rem;" onclick="editCampaignInfo(2)">✎ Editar reglas</button>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-btn" onclick="openChatRoom('main', 'CAMPAÑA // VENTANA PRINCIPAL', 'campana-menu')">
+          <strong>1) VENTANA PRINCIPAL</strong>
+          <span>Sala principal de rol narrativo estilo Codec.</span>
+        </button>
+        <button class="menu-btn" onclick="openChatRoom('dice', 'CAMPAÑA // DADOS Y EFECTOS', 'campana-menu')">
+          <strong>2) DADOS Y EFECTOS</strong>
+          <span>Solo tiradas de dados y narración de efectos.</span>
+        </button>
+        <button class="menu-btn" onclick="openChatRoom('status', 'CAMPAÑA // ESTATUS Y HECHOS', 'campana-menu')">
+          <strong>3) ESTATUS Y HECHOS</strong>
+          <span>Registro de estados, consecuencias e hitos de la partida.</span>
+        </button>
+        <button class="menu-btn" onclick="openSecretChannel()">
+          <strong>4) CANAL SECRETO</strong>
+          <span>Mensajería privada entre vos y el admin.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SALA DE CHAT GENÉRICA (SIRVE PARA TODAS LAS VENTANAS DE CAMPAÑA Y MISCELÁNEAS) -->
+    <div id="sec-chat-room" class="card hidden">
+      <div class="brand">
+        <span id="active-room-title">SALA</span>
+        <div id="secret-user-selector-wrap" class="hidden" style="display:flex; gap:8px; align-items:center;">
+          <span style="font-size:0.8rem; color:var(--warn);">Usuario:</span>
+          <select id="secret-user-select" onchange="renderActiveChat()"></select>
+        </div>
+      </div>
+
+      <div id="chat-room-box" class="chat-box"></div>
+
+      <div class="chat-controls">
+        <input id="input-chat-room" type="text" placeholder="Escribí tu mensaje o acción..." onkeydown="if(event.key==='Enter') sendRoomMessage()" />
+        <button onclick="openDiceModal('room')">🎲 Dados</button>
+        <button onclick="sendRoomMessage()">Enviar</button>
+      </div>
+    </div>
+
+    <!-- 2) CHAT OOC -->
+    <div id="sec-ooc" class="card hidden">
+      <div class="brand">
+        <span>CHAT OOC (FUERA DE PERSONAJE)</span>
+        <span class="badge">IMAGEN + MICRÓFONO</span>
+      </div>
+
+      <div id="chat-ooc" class="chat-box"></div>
+
+      <div class="chat-controls">
+        <input id="input-ooc" type="text" placeholder="Mensaje OOC..." onkeydown="if(event.key==='Enter') sendOOCMessage()" />
+        <label style="border:1px solid var(--border); padding:7px 10px; cursor:pointer; font-size:0.85rem;">
+          🖼 Imagen
+          <input id="ooc-img-input" type="file" accept="image/*" class="hidden" onchange="sendOOCImage(this)" />
+        </label>
+        <button id="btn-mic" onclick="toggleRecording()">🎤 Grabar Audio</button>
+        <button onclick="openDiceModal('ooc')">🎲 Dados</button>
+        <button onclick="sendOOCMessage()">Enviar</button>
+      </div>
+      <div id="rec-status" style="font-size:0.8rem; color:var(--warn); margin-top:6px;"></div>
+    </div>
+
+    <!-- 3) PERSONAJE -->
+    <div id="sec-personaje" class="card hidden">
+      <div class="brand"><span>FICHA DE PERSONAJE</span><span class="badge">EDITABLE</span></div>
+      <div class="grid-2">
+        <div>
+          <div id="char-avatar-box" class="avatar-preview">SIN RETRATO</div>
+          <div class="field">
+            <label>Imagen del personaje (subir archivo)</label>
+            <input type="file" accept="image/*" onchange="uploadCharAvatar(this)" />
+          </div>
+          <div class="field">
+            <label>Nombre del personaje</label>
+            <input id="char-name" type="text" />
+          </div>
+          <div class="field">
+            <label>Estado actual</label>
+            <input id="char-status" type="text" placeholder="Ej: Herido leve / En guardia" />
+          </div>
+          <div class="field">
+            <label>Fama / Infamia</label>
+            <input id="char-fame" type="text" placeholder="Ej: +20 Fama / -5 Infamia" />
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label>Personalidad</label>
+            <textarea id="char-personality" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label>Rasgos con buffos o debuffos</label>
+            <textarea id="char-traits" rows="3" placeholder="Ej: [BUFF] Ojo clínico (+2)
+[DEBUFF] Impaciente (-1)"></textarea>
+          </div>
+          <div class="field">
+            <label>Estadísticas de rol</label>
+            <textarea id="char-stats" rows="3" placeholder="Ej: FUE 12 | DES 15 | INT 14 | CAR 10"></textarea>
+          </div>
+          <div class="field">
+            <label>Inventario</label>
+            <textarea id="char-inventory" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+      <button onclick="saveCharacter()">Guardar Ficha</button>
+      <span id="char-save-msg" class="ok-msg" style="margin-left:10px;"></span>
+    </div>
+
+    <!-- 4) ARCHIVO -->
+    <div id="sec-archivo" class="card hidden">
+      <div class="brand"><span>ARCHIVO / BIBLIOTECA</span><span class="badge">LORE</span></div>
+
+      <div id="admin-archive-creator" class="card hidden" style="margin-bottom:16px; border-color:var(--warn);">
+        <div style="margin-bottom:8px; color:var(--warn); font-weight:bold;">+ PUBLICAR NUEVO ARCHIVO (ADMIN)</div>
+        <div class="field">
+          <label>Título</label>
+          <input id="arc-title" type="text" />
+        </div>
+        <div class="field">
+          <label>Contenido</label>
+          <textarea id="arc-content" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label>Imagen adjunta (opcional)</label>
+          <input id="arc-img" type="file" accept="image/*" />
+        </div>
+        <button onclick="addArchiveItem()">Publicar en Archivo</button>
+      </div>
+
+      <div id="archive-list"></div>
+    </div>
+
+    <!-- PANEL ADMIN -->
+    <div id="sec-admin" class="card hidden">
+      <div class="brand"><span>PANEL DE ADMINISTRACIÓN & BACKUP</span><span class="badge">SOLO ADMIN</span></div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <strong>Códigos de invitación</strong>
+          <div style="margin:10px 0;">
+            <button onclick="generateInvite()">+ Generar código</button>
+          </div>
+          <div id="admin-invites" style="font-size:0.85rem;"></div>
+        </div>
+
+        <div class="card">
+          <strong>Usuarios registrados</strong>
+          <div id="admin-users" style="font-size:0.85rem; margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong>Backup completo de chats (sobrevive updates)</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button onclick="exportBackup()">Exportar Backup JSON</button>
+            <label style="border:1px solid var(--border); padding:7px 12px; cursor:pointer; font-size:0.85rem;">
+              Importar JSON
+              <input type="file" accept=".json" class="hidden" onchange="importBackup(this)" />
+            </label>
+          </div>
+        </div>
+        <div style="font-size:0.8rem; color:var(--fg-dim);">
+          Todos los mensajes, ediciones y borrados se guardan en el registro privado del admin.
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Registro privado de auditoría</strong>
+        <div id="admin-audit-log" style="max-height:360px; overflow-y:auto; margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR BORRADO -->
+  <div id="modal-confirm-del" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="brand"><span>CONFIRMAR BORRADO</span></div>
+      <p style="font-size:0.9rem; line-height:1.45; margin-bottom:16px;">
+        ¿Estás seguro de que querés borrar este mensaje? Quedará guardado en el registro privado del admin.
+      </p>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button onclick="closeConfirmDelete()">No, cancelar</button>
+        <button class="danger" onclick="confirmDeleteMessage()">Sí, borrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DADOS -->
+  <div id="modal-dice" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="brand"><span>TIRADA DE DADOS</span><span class="badge">CONFIGURAR</span></div>
+      <div class="field">
+        <label>Tipo de dado</label>
+        <select id="dice-type">
+          <option value="10">1d10</option>
+          <option value="20" selected>1d20</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Bono o Debuff (ej: 3 o -2)</label>
+        <input id="dice-mod" type="number" value="0" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button onclick="closeDiceModal()">Cancelar</button>
+        <button onclick="rollAndSendDice()">Tirar y Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CUENTA -->
+  <div id="modal-account" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="brand"><span>MI CUENTA</span></div>
+      <div class="field">
+        <label>Nuevo nombre de usuario</label>
+        <input id="acc-user" type="text" />
+      </div>
+      <div class="field">
+        <label>Nueva contraseña</label>
+        <input id="acc-pass" type="password" placeholder="Dejar vacío para no cambiar" />
+      </div>
+      <div id="acc-msg" class="ok-msg"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+        <button onclick="closeAccountModal()">Cerrar</button>
+        <button onclick="updateAccount()">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = "CODEC_ROL_MASTER_DB_V5";
+    let state = loadDB();
+    let currentUser = null;
+    let activeSection = "menu";
+    let backTarget = "menu";
+    let activeRoomKey = "main";
+    let diceTarget = "room";
+    let pendingDelete = null;
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    function defaultDB() {
+      return {
+        version: 5,
+        mainRoomOpen: false,
+        campaignInfoCustom: "Bienvenidos a la campaña. (El admin puede editar este texto).",
+        campaignInfoExtra: "Reglas rápidas: usá la ventana de Dados y Efectos para tiradas y Estatus/Hechos para hitos.",
+        users: {
+          admin: {
+            username: "admin",
+            password: "admin",
+            role: "admin",
+            character: {
+              name: "Administrador",
+              avatar: "",
+              status: "Operativo",
+              fame: "N/A",
+              personality: "Control central del sistema.",
+              traits: "[BUFF] Acceso total",
+              stats: "N/A",
+              inventory: "Llave maestra"
+            }
+          }
+        },
+        invites: [],
+        chats: {
+          main: [],
+          dice: [],
+          status: [],
+          misc1: [],
+          misc2: [],
+          ooc: []
+        },
+        secretChats: {},
+        auditLog: [],
+        archive: []
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const db = defaultDB();
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+      return db;
+    }
+
+    function saveDB() {
+      localStorage.setItem(DB_KEY, JSON.stringify(state));
+    }
+
+    function logAudit(room, action, msg) {
+      state.auditLog.unshift({
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        time: new Date().toLocaleString("es-AR"),
+        room,
+        action,
+        author: msg.author,
+        text: msg.text || "",
+        mediaPreview: msg.type === "image" ? "[IMAGEN]" : (msg.type === "audio" ? "[AUDIO VOZ]" : "")
+      });
+      saveDB();
+    }
+
+    // AUTH
+    function switchAuthTab(tab) {
+      document.getElementById("tab-login").classList.toggle("active", tab === "login");
+      document.getElementById("tab-register").classList.toggle("active", tab === "register");
+      document.getElementById("form-login").classList.toggle("hidden", tab !== "login");
+      document.getElementById("form-register").classList.toggle("hidden", tab !== "register");
+      document.getElementById("auth-msg").textContent = "";
+    }
+
+    function doLogin() {
+      const u = document.getElementById("login-user").value.trim();
+      const p = document.getElementById("login-pass").value;
+      const msg = document.getElementById("auth-msg");
+      if (!state.users[u] || state.users[u].password !== p) {
+        msg.textContent = "Usuario o contraseña incorrectos.";
+        return;
+      }
+      currentUser = u;
+      enterApp();
+    }
+
+    function doRegister() {
+      const code = document.getElementById("reg-code").value.trim().toUpperCase();
+      const u = document.getElementById("reg-user").value.trim();
+      const p = document.getElementById("reg-pass").value;
+      const msg = document.getElementById("auth-msg");
+
+      if (!code || !u || !p) {
+        msg.textContent = "Completá todos los campos.";
+        return;
+      }
+      if (!state.invites.includes(code)) {
+        msg.textContent = "Código de invitación inválido o ya usado.";
+        return;
+      }
+      if (state.users[u]) {
+        msg.textContent = "Ese usuario ya existe.";
+        return;
+      }
+
+      state.invites = state.invites.filter(c => c !== code);
+      state.users[u] = {
+        username: u,
+        password: p,
+        role: "player",
+        character: { name: u, avatar: "", status: "Activo", fame: "0", personality: "", traits: "", stats: "", inventory: "" }
+      };
+      if (!state.secretChats[u]) state.secretChats[u] = [];
+      saveDB();
+      currentUser = u;
+      enterApp();
+    }
+
+    function enterApp() {
+      document.getElementById("view-auth").classList.add("hidden");
+      document.getElementById("view-app").classList.remove("hidden");
+      const isAdmin = state.users[currentUser].role === "admin";
+      document.getElementById("current-user-label").textContent = `Usuario: ${currentUser} (${isAdmin ? "ADMIN" : "JUGADOR"})`;
+      document.getElementById("btn-admin-panel").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-toggle-main-room").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-edit-info1").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-edit-info2").classList.toggle("hidden", !isAdmin);
+      document.getElementById("admin-archive-creator").classList.toggle("hidden", !isAdmin);
+      navigate("menu");
+    }
+
+    function logout() {
+      currentUser = null;
+      document.getElementById("view-app").classList.add("hidden");
+      document.getElementById("view-auth").classList.remove("hidden");
+      document.getElementById("login-pass").value = "";
+      document.getElementById("auth-msg").textContent = "";
+    }
+
+    // NAVEGACIÓN
+    function navigate(sec, customBack = null) {
+      const secs = ["menu", "salas-menu", "campana-menu", "chat-room", "ooc", "personaje", "archivo", "admin"];
+      secs.forEach(s => document.getElementById("sec-" + s).classList.toggle("hidden", s !== sec));
+      activeSection = sec;
+
+      if (customBack) backTarget = customBack;
+      else if (sec === "campana-menu") backTarget = "salas-menu";
+      else backTarget = "menu";
+
+      document.getElementById("btn-back").classList.toggle("hidden", sec === "menu");
+
+      if (sec === "campana-menu") renderCampaignMenu();
+      if (sec === "ooc") renderOOC();
+      if (sec === "personaje") loadCharacterForm();
+      if (sec === "archivo") renderArchive();
+      if (sec === "admin") renderAdmin();
+    }
+
+    function goBack() {
+      navigate(backTarget);
+    }
+
+    // CAMPAÑA
+    function renderCampaignMenu() {
+      const badge = document.getElementById("main-room-status");
+      badge.textContent = state.mainRoomOpen ? "CAMPAÑA: ABIERTA" : "CAMPAÑA: CERRADA";
+      badge.style.color = state.mainRoomOpen ? "var(--fg)" : "var(--danger)";
+      badge.style.borderColor = state.mainRoomOpen ? "var(--fg)" : "var(--danger)";
+      document.getElementById("campaign-info-custom").textContent = state.campaignInfoCustom;
+      document.getElementById("campaign-info-extra").textContent = state.campaignInfoExtra;
+    }
+
+    function toggleMainRoom() {
+      if (state.users[currentUser].role !== "admin") return;
+      state.mainRoomOpen = !state.mainRoomOpen;
+      saveDB();
+      renderCampaignMenu();
+    }
+
+    function editCampaignInfo(which) {
+      const current = which === 1 ? state.campaignInfoCustom : state.campaignInfoExtra;
+      const updated = prompt(which === 1 ? "Editar Info Custom:" : "Editar Información / Reglas:", current);
+      if (updated === null) return;
+      if (which === 1) state.campaignInfoCustom = updated;
+      else state.campaignInfoExtra = updated;
+      saveDB();
+      renderCampaignMenu();
+    }
+
+    // SALAS & CANAL SECRETO
+    function openChatRoom(key, title, backTo) {
+      activeRoomKey = key;
+      document.getElementById("active-room-title").textContent = title;
+      document.getElementById("secret-user-selector-wrap").classList.add("hidden");
+      navigate("chat-room", backTo);
+      renderActiveChat();
+    }
+
+    function openSecretChannel() {
+      activeRoomKey = "secret";
+      document.getElementById("active-room-title").textContent = "CAMPAÑA // CANAL SECRETO PRIVADO";
+      const isAdmin = state.users[currentUser].role === "admin";
+      const wrap = document.getElementById("secret-user-selector-wrap");
+      wrap.classList.toggle("hidden", !isAdmin);
+
+      if (isAdmin) {
+        const sel = document.getElementById("secret-user-select");
+        const players = Object.keys(state.users).filter(u => state.users[u].role !== "admin");
+        sel.innerHTML = players.length
+          ? players.map(u => `<option value="${u}">${u}</option>`).join("")
+          : `<option value="">(Sin jugadores)</option>`;
+      }
+      navigate("chat-room", "campana-menu");
+      renderActiveChat();
+    }
+
+    function getActiveChatArray() {
+      if (activeRoomKey === "secret") {
+        const isAdmin = state.users[currentUser].role === "admin";
+        const targetUser = isAdmin ? document.getElementById("secret-user-select").value : currentUser;
+        if (!targetUser) return { list: [], roomLabel: "secret" };
+        if (!state.secretChats[targetUser]) state.secretChats[targetUser] = [];
+        return { list: state.secretChats[targetUser], roomLabel: `secret:${targetUser}` };
+      }
+      return { list: state.chats[activeRoomKey] || [], roomLabel: activeRoomKey };
+    }
+
+    function renderMessages(box, messages, roomLabel) {
+      box.innerHTML = "";
+      if (messages.length === 0) {
+        box.innerHTML = `<div style="color:var(--fg-dim); padding:10px;">Sin transmisiones en esta frecuencia todavía...</div>`;
+        return;
+      }
+
+      messages.forEach((m, idx) => {
+        const side = idx % 2 === 0 ? "right" : "left";
+        const uData = state.users[m.author];
+        const avatar = uData && uData.character && uData.character.avatar ? uData.character.avatar : "";
+        const charName = uData && uData.character && uData.character.name ? uData.character.name : m.author;
+        const canEdit = m.author === currentUser || state.users[currentUser].role === "admin";
+
+        const row = document.createElement("div");
+        row.className = `msg-row ${side}`;
+
+        const av = avatar
+          ? `<img class="avatar-mini" src="${avatar}" alt="avatar" />`
+          : `<div class="avatar-mini">${charName.slice(0, 2).toUpperCase()}</div>`;
+
+        let bodyHtml = `<div class="msg-text">${escapeHtml(m.text || "")}</div>`;
+        if (m.type === "image" && m.media) {
+          bodyHtml += `<div class="msg-media"><img src="${m.media}" alt="img" /></div>`;
+        }
+        if (m.type === "audio" && m.media) {
+          bodyHtml += `<div class="msg-media"><audio controls src="${m.media}"></audio></div>`;
+        }
+
+        const editedTag = m.edited ? ` <span style="color:var(--warn)">(editado)</span>` : "";
+        const actions = canEdit
+          ? `<div class="msg-actions">
+               <button class="icon-btn" title="Editar" onclick="editMessage('${roomLabel}', '${m.id}')">✎</button>
+               <button class="icon-btn danger" title="Borrar" onclick="askDeleteMessage('${roomLabel}', '${m.id}')">✖</button>
+             </div>`
+          : "";
+
+        row.innerHTML = `
+          ${av}
+          <div class="msg-bubble">
+            <div class="msg-head">
+              <strong>${escapeHtml(charName)}</strong>
+              <span>${m.time}${editedTag}</span>
+            </div>
+            ${bodyHtml}
+            ${actions}
+          </div>
+        `;
+        box.appendChild(row);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderActiveChat() {
+      const box = document.getElementById("chat-room-box");
+      if (["main", "dice", "status"].includes(activeRoomKey) && !state.mainRoomOpen && state.users[currentUser].role !== "admin") {
+        box.innerHTML = `<div style="color:var(--danger); padding:16px;">[SISTEMA]: La campaña está cerrada por el Admin.</div>`;
+        return;
+      }
+      const { list, roomLabel } = getActiveChatArray();
+      renderMessages(box, list, roomLabel);
+    }
+
+    function renderOOC() {
+      renderMessages(document.getElementById("chat-ooc"), state.chats.ooc, "ooc");
+    }
+
+    function sendRoomMessage(customObj = null) {
+      if (["main", "dice", "status"].includes(activeRoomKey) && !state.mainRoomOpen && state.users[currentUser].role !== "admin") {
+        alert("La campaña está cerrada por el admin.");
+        return;
+      }
+      const { list, roomLabel } = getActiveChatArray();
+      if (roomLabel === "secret") return;
+
+      let msg;
+      if (customObj) {
+        msg = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), author: currentUser, time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }), edited: false, ...customObj };
+      } else {
+        const inp = document.getElementById("input-chat-room");
+        const text = inp.value.trim();
+        if (!text) return;
+        inp.value = "";
+        msg = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), author: currentUser, time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }), type: "text", text, edited: false };
+      }
+      list.push(msg);
+      logAudit(roomLabel, "NUEVO", msg);
+      renderActiveChat();
+    }
+
+    function sendOOCMessage(customObj = null) {
+      let msg;
+      if (customObj) {
+        msg = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), author: currentUser, time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }), edited: false, ...customObj };
+      } else {
+        const inp = document.getElementById("input-ooc");
+        const text = inp.value.trim();
+        if (!text) return;
+        inp.value = "";
+        msg = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), author: currentUser, time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }), type: "text", text, edited: false };
+      }
+      state.chats.ooc.push(msg);
+      logAudit("ooc", "NUEVO", msg);
+      renderOOC();
+    }
+
+    function getListByRoomLabel(label) {
+      if (label.startsWith("secret:")) {
+        const u = label.split(":")[1];
+        return state.secretChats[u] || [];
+      }
+      return state.chats[label] || [];
+    }
+
+    function setListByRoomLabel(label, newArr) {
+      if (label.startsWith("secret:")) {
+        const u = label.split(":")[1];
+        state.secretChats[u] = newArr;
+      } else {
+        state.chats[label] = newArr;
+      }
+    }
+
+    function editMessage(roomLabel, id) {
+      const list = getListByRoomLabel(roomLabel);
+      const msg = list.find(m => m.id === id);
+      if (!msg) return;
+      const newText = prompt("Editar mensaje:", msg.text || "");
+      if (newText === null) return;
+      logAudit(roomLabel, "ANTES DE EDITAR", msg);
+      msg.text = newText;
+      msg.edited = true;
+      logAudit(roomLabel, "EDITADO", msg);
+      if (roomLabel === "ooc") renderOOC();
+      else renderActiveChat();
+    }
+
+    function askDeleteMessage(roomLabel, id) {
+      pendingDelete = { roomLabel, id };
+      document.getElementById("modal-confirm-del").classList.remove("hidden");
+    }
+
+    function closeConfirmDelete() {
+      pendingDelete = null;
+      document.getElementById("modal-confirm-del").classList.add("hidden");
+    }
+
+    function confirmDeleteMessage() {
+      if (!pendingDelete) return;
+      const { roomLabel, id } = pendingDelete;
+      const list = getListByRoomLabel(roomLabel);
+      const msg = list.find(m => m.id === id);
+      if (msg) {
+        logAudit(roomLabel, "BORRADO", msg);
+        setListByRoomLabel(roomLabel, list.filter(m => m.id !== id));
+        saveDB();
+      }
+      closeConfirmDelete();
+      if (roomLabel === "ooc") renderOOC();
+      else renderActiveChat();
+    }
+
+    // IMAGEN Y AUDIO OOC
+    function sendOOCImage(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        sendOOCMessage({ type: "image", text: "", media: reader.result });
+        input.value = "";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function toggleRecording() {
+      const btn = document.getElementById("btn-mic");
+      const status = document.getElementById("rec-status");
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            const reader = new FileReader();
+            reader.onload = () => sendOOCMessage({ type: "audio", text: "🎤 Nota de voz", media: reader.result });
+            reader.readAsDataURL(blob);
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          btn.classList.add("recording");
+          btn.textContent = "⏹ Detener y enviar";
+          status.textContent = "● Grabando nota de voz...";
+        } catch (err) {
+          alert("No se pudo acceder al micrófono. Verificá permisos HTTPS.");
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        btn.classList.remove("recording");
+        btn.textContent = "🎤 Grabar Audio";
+        status.textContent = "";
+      }
+    }
+
+    // DADOS
+    function openDiceModal(target) {
+      diceTarget = target;
+      document.getElementById("dice-mod").value = 0;
+      document.getElementById("modal-dice").classList.remove("hidden");
+    }
+
+    function closeDiceModal() {
+      document.getElementById("modal-dice").classList.add("hidden");
+    }
+
+    function rollAndSendDice() {
+      const sides = parseInt(document.getElementById("dice-type").value, 10);
+      const mod = parseInt(document.getElementById("dice-mod").value, 10) || 0;
+      const roll = Math.floor(Math.random() * sides) + 1;
+      const total = roll + mod;
+      const modTxt = mod >= 0 ? `+${mod}` : `${mod}`;
+      const payload = { type: "text", text: `🎲 [TIRADA 1d${sides}${modTxt}] → Dado: ${roll} | Total: ${total}` };
+      if (diceTarget === "ooc") sendOOCMessage(payload);
+      else sendRoomMessage(payload);
+      closeDiceModal();
+    }
+
+    // PERSONAJE
+    function loadCharacterForm() {
+      const c = state.users[currentUser].character;
+      document.getElementById("char-name").value = c.name || "";
+      document.getElementById("char-status").value = c.status || "";
+      document.getElementById("char-fame").value = c.fame || "";
+      document.getElementById("char-personality").value = c.personality || "";
+      document.getElementById("char-traits").value = c.traits || "";
+      document.getElementById("char-stats").value = c.stats || "";
+      document.getElementById("char-inventory").value = c.inventory || "";
+      renderCharAvatar(c.avatar);
+    }
+
+    function renderCharAvatar(src) {
+      const box = document.getElementById("char-avatar-box");
+      box.innerHTML = src ? `<img src="${src}" style="width:100%;height:100%;object-fit:cover;" />` : "SIN RETRATO";
+    }
+
+    function uploadCharAvatar(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.users[currentUser].character.avatar = reader.result;
+        saveDB();
+        renderCharAvatar(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCharacter() {
+      const c = state.users[currentUser].character;
+      c.name = document.getElementById("char-name").value.trim() || currentUser;
+      c.status = document.getElementById("char-status").value.trim();
+      c.fame = document.getElementById("char-fame").value.trim();
+      c.personality = document.getElementById("char-personality").value;
+      c.traits = document.getElementById("char-traits").value;
+      c.stats = document.getElementById("char-stats").value;
+      c.inventory = document.getElementById("char-inventory").value;
+      saveDB();
+      document.getElementById("char-save-msg").textContent = "Ficha guardada correctamente.";
+      setTimeout(() => document.getElementById("char-save-msg").textContent = "", 2500);
+    }
+
+    // ARCHIVO
+    function renderArchive() {
+      const list = document.getElementById("archive-list");
+      list.innerHTML = state.archive.length ? "" : `<div style="color:var(--fg-dim);">Todavía no hay archivos publicados por el admin.</div>`;
+      state.archive.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "archive-item";
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between;">
+            <strong>${escapeHtml(item.title)}</strong>
+            <span style="font-size:0.75rem; color:var(--fg-dim);">${item.date}</span>
+          </div>
+          <div style="margin-top:8px; white-space:pre-wrap; font-size:0.9rem;">${escapeHtml(item.content)}</div>
+          ${item.image ? `<img src="${item.image}" alt="archivo" />` : ""}
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function addArchiveItem() {
+      const title = document.getElementById("arc-title").value.trim();
+      const content = document.getElementById("arc-content").value.trim();
+      const file = document.getElementById("arc-img").files[0];
+      if (!title || !content) return;
+      const finish = (imgData) => {
+        state.archive.unshift({ title, content, image: imgData || "", date: new Date().toLocaleDateString("es-AR") });
+        saveDB();
+        document.getElementById("arc-title").value = "";
+        document.getElementById("arc-content").value = "";
+        document.getElementById("arc-img").value = "";
+        renderArchive();
+      };
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => finish(reader.result);
+        reader.readAsDataURL(file);
+      } else finish("");
+    }
+
+    // CUENTA
+    function openAccountModal() {
+      document.getElementById("acc-user").value = currentUser;
+      document.getElementById("acc-pass").value = "";
+      document.getElementById("acc-msg").textContent = "";
+      document.getElementById("modal-account").classList.remove("hidden");
+    }
+
+    function closeAccountModal() {
+      document.getElementById("modal-account").classList.add("hidden");
+    }
+
+    function updateAccount() {
+      const newName = document.getElementById("acc-user").value.trim();
+      const newPass = document.getElementById("acc-pass").value;
+      const msg = document.getElementById("acc-msg");
+      if (!newName) return;
+      if (newName !== currentUser && state.users[newName]) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "Ese nombre ya está en uso.";
+        return;
+      }
+      const data = state.users[currentUser];
+      if (newPass) data.password = newPass;
+      if (newName !== currentUser) {
+        delete state.users[currentUser];
+        data.username = newName;
+        state.users[newName] = data;
+        Object.keys(state.chats).forEach(r => state.chats[r].forEach(m => { if (m.author === currentUser) m.author = newName; }));
+        if (state.secretChats[currentUser]) {
+          state.secretChats[newName] = state.secretChats[currentUser];
+          delete state.secretChats[currentUser];
+        }
+        currentUser = newName;
+      }
+      saveDB();
+      document.getElementById("current-user-label").textContent = `Usuario: ${currentUser} (${data.role === "admin" ? "ADMIN" : "JUGADOR"})`;
+      msg.style.color = "var(--fg)";
+      msg.textContent = "Datos actualizados.";
+    }
+
+    // ADMIN & BACKUP
+    function generateInvite() {
+      const code = "CODEC-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+      state.invites.push(code);
+      saveDB();
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      document.getElementById("admin-invites").innerHTML = state.invites.length
+        ? state.invites.map(c => `<div>• <strong>${c}</strong></div>`).join("")
+        : "<span style='color:var(--fg-dim)'>No hay códigos activos.</span>";
+      document.getElementById("admin-users").innerHTML = Object.keys(state.users)
+        .map(u => `<div>• ${u} (${state.users[u].role})</div>`)
+        .join("");
+      const auditBox = document.getElementById("admin-audit-log");
+      auditBox.innerHTML = state.auditLog.length
+        ? state.auditLog.map(a => {
+            const cls = a.action.includes("EDIT") ? "edit" : (a.action === "BORRADO" ? "del" : "");
+            return `<div class="audit-item">
+              <span class="tag ${cls}">${a.action}</span>
+              <strong>[${a.room}]</strong> ${escapeHtml(a.author)} — <span style="color:var(--fg-dim)">${a.time}</span>
+              <div style="margin-top:4px;">${a.mediaPreview} ${escapeHtml(a.text)}</div>
+            </div>`;
+          }).join("")
+        : "<span style='color:var(--fg-dim)'>Sin registros aún.</span>";
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `codec_rol_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importBackup(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.users && parsed.chats) {
+            state = parsed;
+            saveDB();
+            alert("Backup restaurado correctamente.");
+            renderAdmin();
+          } else alert("El archivo JSON no tiene un formato válido.");
+        } catch (e) {
+          alert("Error leyendo el archivo JSON.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+      }[m]));
+    }
+  </script>
+</body>
+</html>

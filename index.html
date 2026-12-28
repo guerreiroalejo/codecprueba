@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CODEC ROL v4.0 // TERMINAL PRIVADO</title>
+  <title>CODEC ROL v5.0 // PLATAFORMA PRIVADA</title>
   <style>
     :root {
       --bg: #000000;
@@ -29,7 +29,6 @@
       text-shadow: 0 0 6px #00ff6644;
     }
 
-    /* Scanlines CRT sutiles */
     body::before {
       content: "";
       position: fixed;
@@ -80,11 +79,10 @@
       display: flex;
       flex-direction: column;
       padding: 20px;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    /* Login centrado */
     .center-wrap {
       min-height: 100vh;
       display: flex;
@@ -97,14 +95,14 @@
       background: var(--panel);
       border: 1px solid var(--fg);
       box-shadow: 0 0 20px #00ff6622, inset 0 0 20px #00ff6611;
-      padding: 24px;
+      padding: 22px;
       width: 100%;
     }
 
     .login-card { max-width: 430px; }
 
     .brand {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: bold;
       letter-spacing: 2px;
       border-bottom: 1px solid var(--border);
@@ -113,6 +111,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .badge {
@@ -122,12 +122,7 @@
       color: var(--fg);
     }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .tabs button { flex: 1; }
     .tabs button.active { background: var(--fg); color: #000; }
 
@@ -138,7 +133,6 @@
     .error-msg { color: var(--danger); font-size: 0.85rem; min-height: 18px; margin-top: 8px; }
     .ok-msg { color: var(--fg); font-size: 0.85rem; min-height: 18px; margin-top: 8px; }
 
-    /* Topbar */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -158,7 +152,6 @@
       flex-wrap: wrap;
     }
 
-    /* Menu estilo videojuego */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -176,18 +169,41 @@
       gap: 6px;
     }
 
-    .menu-btn strong { font-size: 1.05rem; }
+    .menu-btn strong { font-size: 1.02rem; }
     .menu-btn span { font-size: 0.8rem; color: var(--fg-dim); text-transform: none; }
     .menu-btn:hover span { color: #000; }
 
-    /* Chat Codec Metal Gear Solid */
-    .room-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .room-tabs button.active { background: var(--fg); color: #000; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .info-box {
+      border: 1px solid var(--border);
+      background: #020804;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .info-box h4 {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      color: var(--warn);
+    }
+
+    .info-box p {
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      color: var(--fg);
+    }
 
     .chat-box {
       border: 1px solid var(--border);
       background: #010402;
-      height: 430px;
+      height: 420px;
       overflow-y: auto;
       padding: 16px;
       display: flex;
@@ -207,16 +223,16 @@
     .msg-row.right { align-self: flex-end; flex-direction: row-reverse; }
 
     .avatar-mini {
-      width: 56px;
-      height: 56px;
-      min-width: 56px;
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
       border: 1px solid var(--fg);
       background: #051409;
       object-fit: cover;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: bold;
       box-shadow: inset 0 0 12px #00ff6633;
     }
@@ -225,8 +241,7 @@
       border: 1px solid var(--border);
       background: var(--panel-2);
       padding: 10px 12px;
-      min-width: 180px;
-      position: relative;
+      min-width: 190px;
     }
 
     .msg-head {
@@ -266,11 +281,13 @@
       display: flex;
       gap: 6px;
       margin-top: 8px;
+      justify-content: flex-end;
     }
 
-    .msg-actions button {
-      padding: 2px 6px;
-      font-size: 0.7rem;
+    .icon-btn {
+      padding: 2px 7px;
+      font-size: 0.85rem;
+      line-height: 1.2;
     }
 
     .chat-controls {
@@ -285,13 +302,6 @@
       min-width: 220px;
     }
 
-    /* Ficha personaje */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
     .avatar-preview {
       width: 140px;
       height: 140px;
@@ -304,7 +314,6 @@
       margin-bottom: 10px;
     }
 
-    /* Archivo */
     .archive-item {
       border: 1px solid var(--border);
       background: var(--panel-2);
@@ -319,11 +328,10 @@
       margin-top: 10px;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -337,7 +345,7 @@
       box-shadow: 0 0 24px #00ff6644;
       padding: 20px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
     }
 
     .audit-item {
@@ -372,7 +380,7 @@
     <div class="card login-card">
       <div class="brand">
         <span>CODEC ROL</span>
-        <span class="badge">v4.0</span>
+        <span class="badge">v5.0</span>
       </div>
 
       <div class="tabs">
@@ -419,11 +427,11 @@
   <div id="view-app" class="screen hidden">
     <div class="topbar">
       <div class="topbar-left">
-        <strong>CODEC ROL <span class="badge">v4.0</span></strong>
+        <strong>CODEC ROL <span class="badge">v5.0</span></strong>
         <span id="current-user-label" style="font-size:0.85rem; color:var(--fg-dim);"></span>
       </div>
       <div class="topbar-right">
-        <button id="btn-back" class="hidden" onclick="navigate('menu')">← Volver atrás</button>
+        <button id="btn-back" class="hidden" onclick="goBack()">← Volver atrás</button>
         <button onclick="openAccountModal()">Mi cuenta</button>
         <button id="btn-admin-panel" class="warn hidden" onclick="navigate('admin')">Panel Admin</button>
         <button class="danger" onclick="logout()">Cerrar sesión</button>
@@ -434,9 +442,9 @@
     <div id="sec-menu" class="card">
       <div class="brand"><span>MENÚ PRINCIPAL</span><span class="badge">ACCESO PRIVADO</span></div>
       <div class="menu-grid">
-        <button class="menu-btn" onclick="navigate('salas')">
+        <button class="menu-btn" onclick="navigate('salas-menu')">
           <strong>1) SALAS DE JUEGO</strong>
-          <span>3 chatboxes privadas: Trama principal (controlada por admin) y 2 salas misceláneas.</span>
+          <span>Elegí entre el Menú de Campaña o las salas misceláneas.</span>
         </button>
         <button class="menu-btn" onclick="navigate('ooc')">
           <strong>2) CHAT OOC</strong>
@@ -457,26 +465,84 @@
       </div>
     </div>
 
-    <!-- 1) SALAS DE JUEGO -->
-    <div id="sec-salas" class="card hidden">
+    <!-- 1A) MENÚ DE SALAS DE JUEGO (OPCIONES, NO PESTAÑAS) -->
+    <div id="sec-salas-menu" class="card hidden">
+      <div class="brand"><span>SALAS DE JUEGO</span><span class="badge">SELECCIONAR OPCIÓN</span></div>
+      <div class="menu-grid">
+        <button class="menu-btn" onclick="navigate('campana-menu')">
+          <strong>CAMPAÑA / TRAMA PRINCIPAL</strong>
+          <span>Info custom, reglas y las 4 ventanas (Principal, Dados/Efectos, Estatus/Hechos y Canal Secreto).</span>
+        </button>
+        <button class="menu-btn" onclick="openChatRoom('misc1', 'SALA MISCELÁNEA I', 'salas-menu')">
+          <strong>SALA MISCELÁNEA I</strong>
+          <span>Espacio libre de rol alternativo y escenas secundarias.</span>
+        </button>
+        <button class="menu-btn" onclick="openChatRoom('misc2', 'SALA MISCELÁNEA II', 'salas-menu')">
+          <strong>SALA MISCELÁNEA II</strong>
+          <span>Segundo canal libre de rol.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1B) MENÚ DE CAMPAÑA -->
+    <div id="sec-campana-menu" class="card hidden">
       <div class="brand">
-        <span>SALAS DE JUEGO (ESTILO CODEC)</span>
-        <span id="main-room-status" class="badge"></span>
+        <span>MENÚ DE CAMPAÑA</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="main-room-status" class="badge"></span>
+          <button id="btn-toggle-main-room" class="warn hidden" onclick="toggleMainRoom()">Abrir/Cerrar</button>
+        </div>
       </div>
 
-      <div class="room-tabs">
-        <button id="rtab-main" class="active" onclick="selectRoom('main')">Trama / Campaña Principal</button>
-        <button id="rtab-misc1" onclick="selectRoom('misc1')">Sala Miscelánea I</button>
-        <button id="rtab-misc2" onclick="selectRoom('misc2')">Sala Miscelánea II</button>
-        <button id="btn-toggle-main-room" class="warn hidden" onclick="toggleMainRoom()">Abrir/Cerrar Trama</button>
+      <div class="grid-2">
+        <div class="info-box">
+          <h4>INFO CUSTOM DE CAMPAÑA</h4>
+          <p id="campaign-info-custom"></p>
+          <button id="btn-edit-info1" class="hidden" style="margin-top:10px; padding:4px 8px; font-size:0.75rem;" onclick="editCampaignInfo(1)">✎ Editar info</button>
+        </div>
+        <div class="info-box">
+          <h4>INFORMACIÓN / REGLAS</h4>
+          <p id="campaign-info-extra"></p>
+          <button id="btn-edit-info2" class="hidden" style="margin-top:10px; padding:4px 8px; font-size:0.75rem;" onclick="editCampaignInfo(2)">✎ Editar reglas</button>
+        </div>
       </div>
 
-      <div id="chat-salas" class="chat-box"></div>
+      <div class="menu-grid">
+        <button class="menu-btn" onclick="openChatRoom('main', 'CAMPAÑA // VENTANA PRINCIPAL', 'campana-menu')">
+          <strong>1) VENTANA PRINCIPAL</strong>
+          <span>Sala principal de rol narrativo estilo Codec.</span>
+        </button>
+        <button class="menu-btn" onclick="openChatRoom('dice', 'CAMPAÑA // DADOS Y EFECTOS', 'campana-menu')">
+          <strong>2) DADOS Y EFECTOS</strong>
+          <span>Solo tiradas de dados y narración de efectos.</span>
+        </button>
+        <button class="menu-btn" onclick="openChatRoom('status', 'CAMPAÑA // ESTATUS Y HECHOS', 'campana-menu')">
+          <strong>3) ESTATUS Y HECHOS</strong>
+          <span>Registro de estados, consecuencias e hitos de la partida.</span>
+        </button>
+        <button class="menu-btn" onclick="openSecretChannel()">
+          <strong>4) CANAL SECRETO</strong>
+          <span>Mensajería privada entre vos y el admin.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SALA DE CHAT GENÉRICA (SIRVE PARA TODAS LAS VENTANAS DE CAMPAÑA Y MISCELÁNEAS) -->
+    <div id="sec-chat-room" class="card hidden">
+      <div class="brand">
+        <span id="active-room-title">SALA</span>
+        <div id="secret-user-selector-wrap" class="hidden" style="display:flex; gap:8px; align-items:center;">
+          <span style="font-size:0.8rem; color:var(--warn);">Usuario:</span>
+          <select id="secret-user-select" onchange="renderActiveChat()"></select>
+        </div>
+      </div>
+
+      <div id="chat-room-box" class="chat-box"></div>
 
       <div class="chat-controls">
-        <input id="input-salas" type="text" placeholder="Escribí tu rol o acción (/me ...)" onkeydown="if(event.key==='Enter') sendMessage('salas')" />
-        <button onclick="openDiceModal('salas')">🎲 Dados</button>
-        <button onclick="sendMessage('salas')">Enviar</button>
+        <input id="input-chat-room" type="text" placeholder="Escribí tu mensaje o acción..." onkeydown="if(event.key==='Enter') sendRoomMessage()" />
+        <button onclick="openDiceModal('room')">🎲 Dados</button>
+        <button onclick="sendRoomMessage()">Enviar</button>
       </div>
     </div>
 
@@ -490,14 +556,14 @@
       <div id="chat-ooc" class="chat-box"></div>
 
       <div class="chat-controls">
-        <input id="input-ooc" type="text" placeholder="Mensaje OOC..." onkeydown="if(event.key==='Enter') sendMessage('ooc')" />
+        <input id="input-ooc" type="text" placeholder="Mensaje OOC..." onkeydown="if(event.key==='Enter') sendOOCMessage()" />
         <label style="border:1px solid var(--border); padding:7px 10px; cursor:pointer; font-size:0.85rem;">
           🖼 Imagen
           <input id="ooc-img-input" type="file" accept="image/*" class="hidden" onchange="sendOOCImage(this)" />
         </label>
         <button id="btn-mic" onclick="toggleRecording()">🎤 Grabar Audio</button>
         <button onclick="openDiceModal('ooc')">🎲 Dados</button>
-        <button onclick="sendMessage('ooc')">Enviar</button>
+        <button onclick="sendOOCMessage()">Enviar</button>
       </div>
       <div id="rec-status" style="font-size:0.8rem; color:var(--warn); margin-top:6px;"></div>
     </div>
@@ -532,7 +598,8 @@
           </div>
           <div class="field">
             <label>Rasgos con buffos o debuffos</label>
-            <textarea id="char-traits" rows="3" placeholder="Ej: [BUFF] Ojo clínico (+2)&#10;[DEBUFF] Impaciente (-1)"></textarea>
+            <textarea id="char-traits" rows="3" placeholder="Ej: [BUFF] Ojo clínico (+2)
+[DEBUFF] Impaciente (-1)"></textarea>
           </div>
           <div class="field">
             <label>Estadísticas de rol</label>
@@ -603,13 +670,27 @@
           </div>
         </div>
         <div style="font-size:0.8rem; color:var(--fg-dim);">
-          Todos los mensajes, ediciones y borrados se guardan en una base persistente separada dentro del backup del admin.
+          Todos los mensajes, ediciones y borrados se guardan en el registro privado del admin.
         </div>
       </div>
 
       <div class="card">
-        <strong>Registro privado de auditoría (mensajes originales, editados y borrados)</strong>
+        <strong>Registro privado de auditoría</strong>
         <div id="admin-audit-log" style="max-height:360px; overflow-y:auto; margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR BORRADO -->
+  <div id="modal-confirm-del" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="brand"><span>CONFIRMAR BORRADO</span></div>
+      <p style="font-size:0.9rem; line-height:1.45; margin-bottom:16px;">
+        ¿Estás seguro de que querés borrar este mensaje? Quedará guardado en el registro privado del admin.
+      </p>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button onclick="closeConfirmDelete()">No, cancelar</button>
+        <button class="danger" onclick="confirmDeleteMessage()">Sí, borrar</button>
       </div>
     </div>
   </div>
@@ -657,19 +738,25 @@
   </div>
 
   <script>
-    const DB_KEY = "CODEC_ROL_MASTER_DB_V4";
+    const DB_KEY = "CODEC_ROL_MASTER_DB_V5";
     let state = loadDB();
     let currentUser = null;
-    let currentRoom = "main";
-    let diceTarget = "salas";
+    let activeSection = "menu";
+    let backTarget = "menu";
+    let activeRoomKey = "main";
+    let diceTarget = "room";
+    let pendingDelete = null;
+
     let mediaRecorder = null;
     let audioChunks = [];
     let isRecording = false;
 
     function defaultDB() {
       return {
-        version: 4,
+        version: 5,
         mainRoomOpen: false,
+        campaignInfoCustom: "Bienvenidos a la campaña. (El admin puede editar este texto).",
+        campaignInfoExtra: "Reglas rápidas: usá la ventana de Dados y Efectos para tiradas y Estatus/Hechos para hitos.",
         users: {
           admin: {
             username: "admin",
@@ -690,10 +777,13 @@
         invites: [],
         chats: {
           main: [],
+          dice: [],
+          status: [],
           misc1: [],
           misc2: [],
           ooc: []
         },
+        secretChats: {},
         auditLog: [],
         archive: []
       };
@@ -710,11 +800,7 @@
     }
 
     function saveDB() {
-      try {
-        localStorage.setItem(DB_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error("Error guardando DB:", e);
-      }
+      localStorage.setItem(DB_KEY, JSON.stringify(state));
     }
 
     function logAudit(room, action, msg) {
@@ -725,7 +811,6 @@
         action,
         author: msg.author,
         text: msg.text || "",
-        type: msg.type || "text",
         mediaPreview: msg.type === "image" ? "[IMAGEN]" : (msg.type === "audio" ? "[AUDIO VOZ]" : "")
       });
       saveDB();
@@ -776,17 +861,9 @@
         username: u,
         password: p,
         role: "player",
-        character: {
-          name: u,
-          avatar: "",
-          status: "Activo",
-          fame: "0",
-          personality: "",
-          traits: "",
-          stats: "",
-          inventory: ""
-        }
+        character: { name: u, avatar: "", status: "Activo", fame: "0", personality: "", traits: "", stats: "", inventory: "" }
       };
+      if (!state.secretChats[u]) state.secretChats[u] = [];
       saveDB();
       currentUser = u;
       enterApp();
@@ -799,6 +876,8 @@
       document.getElementById("current-user-label").textContent = `Usuario: ${currentUser} (${isAdmin ? "ADMIN" : "JUGADOR"})`;
       document.getElementById("btn-admin-panel").classList.toggle("hidden", !isAdmin);
       document.getElementById("btn-toggle-main-room").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-edit-info1").classList.toggle("hidden", !isAdmin);
+      document.getElementById("btn-edit-info2").classList.toggle("hidden", !isAdmin);
       document.getElementById("admin-archive-creator").classList.toggle("hidden", !isAdmin);
       navigate("menu");
     }
@@ -812,53 +891,95 @@
     }
 
     // NAVEGACIÓN
-    function navigate(sec) {
-      ["menu", "salas", "ooc", "personaje", "archivo", "admin"].forEach(s => {
-        document.getElementById("sec-" + s).classList.toggle("hidden", s !== sec);
-      });
+    function navigate(sec, customBack = null) {
+      const secs = ["menu", "salas-menu", "campana-menu", "chat-room", "ooc", "personaje", "archivo", "admin"];
+      secs.forEach(s => document.getElementById("sec-" + s).classList.toggle("hidden", s !== sec));
+      activeSection = sec;
+
+      if (customBack) backTarget = customBack;
+      else if (sec === "campana-menu") backTarget = "salas-menu";
+      else backTarget = "menu";
+
       document.getElementById("btn-back").classList.toggle("hidden", sec === "menu");
 
-      if (sec === "salas") renderChat("salas");
-      if (sec === "ooc") renderChat("ooc");
+      if (sec === "campana-menu") renderCampaignMenu();
+      if (sec === "ooc") renderOOC();
       if (sec === "personaje") loadCharacterForm();
       if (sec === "archivo") renderArchive();
       if (sec === "admin") renderAdmin();
     }
 
-    // SALAS
-    function selectRoom(room) {
-      currentRoom = room;
-      ["main", "misc1", "misc2"].forEach(r => {
-        document.getElementById("rtab-" + r).classList.toggle("active", r === room);
-      });
-      renderChat("salas");
+    function goBack() {
+      navigate(backTarget);
+    }
+
+    // CAMPAÑA
+    function renderCampaignMenu() {
+      const badge = document.getElementById("main-room-status");
+      badge.textContent = state.mainRoomOpen ? "CAMPAÑA: ABIERTA" : "CAMPAÑA: CERRADA";
+      badge.style.color = state.mainRoomOpen ? "var(--fg)" : "var(--danger)";
+      badge.style.borderColor = state.mainRoomOpen ? "var(--fg)" : "var(--danger)";
+      document.getElementById("campaign-info-custom").textContent = state.campaignInfoCustom;
+      document.getElementById("campaign-info-extra").textContent = state.campaignInfoExtra;
     }
 
     function toggleMainRoom() {
       if (state.users[currentUser].role !== "admin") return;
       state.mainRoomOpen = !state.mainRoomOpen;
       saveDB();
-      renderChat("salas");
+      renderCampaignMenu();
     }
 
-    function renderChat(target) {
-      const roomKey = target === "ooc" ? "ooc" : currentRoom;
-      const box = document.getElementById(target === "ooc" ? "chat-ooc" : "chat-salas");
+    function editCampaignInfo(which) {
+      const current = which === 1 ? state.campaignInfoCustom : state.campaignInfoExtra;
+      const updated = prompt(which === 1 ? "Editar Info Custom:" : "Editar Información / Reglas:", current);
+      if (updated === null) return;
+      if (which === 1) state.campaignInfoCustom = updated;
+      else state.campaignInfoExtra = updated;
+      saveDB();
+      renderCampaignMenu();
+    }
+
+    // SALAS & CANAL SECRETO
+    function openChatRoom(key, title, backTo) {
+      activeRoomKey = key;
+      document.getElementById("active-room-title").textContent = title;
+      document.getElementById("secret-user-selector-wrap").classList.add("hidden");
+      navigate("chat-room", backTo);
+      renderActiveChat();
+    }
+
+    function openSecretChannel() {
+      activeRoomKey = "secret";
+      document.getElementById("active-room-title").textContent = "CAMPAÑA // CANAL SECRETO PRIVADO";
+      const isAdmin = state.users[currentUser].role === "admin";
+      const wrap = document.getElementById("secret-user-selector-wrap");
+      wrap.classList.toggle("hidden", !isAdmin);
+
+      if (isAdmin) {
+        const sel = document.getElementById("secret-user-select");
+        const players = Object.keys(state.users).filter(u => state.users[u].role !== "admin");
+        sel.innerHTML = players.length
+          ? players.map(u => `<option value="${u}">${u}</option>`).join("")
+          : `<option value="">(Sin jugadores)</option>`;
+      }
+      navigate("chat-room", "campana-menu");
+      renderActiveChat();
+    }
+
+    function getActiveChatArray() {
+      if (activeRoomKey === "secret") {
+        const isAdmin = state.users[currentUser].role === "admin";
+        const targetUser = isAdmin ? document.getElementById("secret-user-select").value : currentUser;
+        if (!targetUser) return { list: [], roomLabel: "secret" };
+        if (!state.secretChats[targetUser]) state.secretChats[targetUser] = [];
+        return { list: state.secretChats[targetUser], roomLabel: `secret:${targetUser}` };
+      }
+      return { list: state.chats[activeRoomKey] || [], roomLabel: activeRoomKey };
+    }
+
+    function renderMessages(box, messages, roomLabel) {
       box.innerHTML = "";
-
-      if (target === "salas") {
-        const badge = document.getElementById("main-room-status");
-        badge.textContent = state.mainRoomOpen ? "TRAMA: ABIERTA" : "TRAMA: CERRADA POR ADMIN";
-        badge.style.color = state.mainRoomOpen ? "var(--fg)" : "var(--danger)";
-        badge.style.borderColor = state.mainRoomOpen ? "var(--fg)" : "var(--danger)";
-      }
-
-      if (roomKey === "main" && !state.mainRoomOpen && state.users[currentUser].role !== "admin") {
-        box.innerHTML = `<div style="color:var(--danger); padding:16px;">[SISTEMA]: La Trama / Campaña Principal está cerrada. Esperá a que el Admin la abra.</div>`;
-        return;
-      }
-
-      const messages = state.chats[roomKey] || [];
       if (messages.length === 0) {
         box.innerHTML = `<div style="color:var(--fg-dim); padding:10px;">Sin transmisiones en esta frecuencia todavía...</div>`;
         return;
@@ -889,8 +1010,8 @@
         const editedTag = m.edited ? ` <span style="color:var(--warn)">(editado)</span>` : "";
         const actions = canEdit
           ? `<div class="msg-actions">
-               <button onclick="editMessage('${roomKey}', '${m.id}')">Editar</button>
-               <button class="danger" onclick="deleteMessage('${roomKey}', '${m.id}')">Borrar</button>
+               <button class="icon-btn" title="Editar" onclick="editMessage('${roomLabel}', '${m.id}')">✎</button>
+               <button class="icon-btn danger" title="Borrar" onclick="askDeleteMessage('${roomLabel}', '${m.id}')">✖</button>
              </div>`
           : "";
 
@@ -910,79 +1031,130 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function sendMessage(target, customObj = null) {
-      const roomKey = target === "ooc" ? "ooc" : currentRoom;
-      if (roomKey === "main" && !state.mainRoomOpen && state.users[currentUser].role !== "admin") {
+    function renderActiveChat() {
+      const box = document.getElementById("chat-room-box");
+      if (["main", "dice", "status"].includes(activeRoomKey) && !state.mainRoomOpen && state.users[currentUser].role !== "admin") {
+        box.innerHTML = `<div style="color:var(--danger); padding:16px;">[SISTEMA]: La campaña está cerrada por el Admin.</div>`;
         return;
       }
+      const { list, roomLabel } = getActiveChatArray();
+      renderMessages(box, list, roomLabel);
+    }
+
+    function renderOOC() {
+      renderMessages(document.getElementById("chat-ooc"), state.chats.ooc, "ooc");
+    }
+
+    function sendRoomMessage(customObj = null) {
+      if (["main", "dice", "status"].includes(activeRoomKey) && !state.mainRoomOpen && state.users[currentUser].role !== "admin") {
+        alert("La campaña está cerrada por el admin.");
+        return;
+      }
+      const { list, roomLabel } = getActiveChatArray();
+      if (roomLabel === "secret") return;
 
       let msg;
       if (customObj) {
-        msg = {
-          id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
-          author: currentUser,
-          time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }),
-          edited: false,
-          ...customObj
-        };
+        msg = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), author: currentUser, time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }), edited: false, ...customObj };
       } else {
-        const input = document.getElementById(target === "ooc" ? "input-ooc" : "input-salas");
-        const text = input.value.trim();
+        const inp = document.getElementById("input-chat-room");
+        const text = inp.value.trim();
         if (!text) return;
-        input.value = "";
-        msg = {
-          id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
-          author: currentUser,
-          time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }),
-          type: "text",
-          text,
-          edited: false
-        };
+        inp.value = "";
+        msg = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), author: currentUser, time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }), type: "text", text, edited: false };
       }
-
-      state.chats[roomKey].push(msg);
-      logAudit(roomKey, "NUEVO", msg);
-      renderChat(target);
+      list.push(msg);
+      logAudit(roomLabel, "NUEVO", msg);
+      renderActiveChat();
     }
 
-    function editMessage(roomKey, id) {
-      const msg = state.chats[roomKey].find(m => m.id === id);
+    function sendOOCMessage(customObj = null) {
+      let msg;
+      if (customObj) {
+        msg = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), author: currentUser, time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }), edited: false, ...customObj };
+      } else {
+        const inp = document.getElementById("input-ooc");
+        const text = inp.value.trim();
+        if (!text) return;
+        inp.value = "";
+        msg = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), author: currentUser, time: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }), type: "text", text, edited: false };
+      }
+      state.chats.ooc.push(msg);
+      logAudit("ooc", "NUEVO", msg);
+      renderOOC();
+    }
+
+    function getListByRoomLabel(label) {
+      if (label.startsWith("secret:")) {
+        const u = label.split(":")[1];
+        return state.secretChats[u] || [];
+      }
+      return state.chats[label] || [];
+    }
+
+    function setListByRoomLabel(label, newArr) {
+      if (label.startsWith("secret:")) {
+        const u = label.split(":")[1];
+        state.secretChats[u] = newArr;
+      } else {
+        state.chats[label] = newArr;
+      }
+    }
+
+    function editMessage(roomLabel, id) {
+      const list = getListByRoomLabel(roomLabel);
+      const msg = list.find(m => m.id === id);
       if (!msg) return;
       const newText = prompt("Editar mensaje:", msg.text || "");
       if (newText === null) return;
-      logAudit(roomKey, "ANTES DE EDITAR", msg);
+      logAudit(roomLabel, "ANTES DE EDITAR", msg);
       msg.text = newText;
       msg.edited = true;
-      logAudit(roomKey, "EDITADO", msg);
-      renderChat(roomKey === "ooc" ? "ooc" : "salas");
+      logAudit(roomLabel, "EDITADO", msg);
+      if (roomLabel === "ooc") renderOOC();
+      else renderActiveChat();
     }
 
-    function deleteMessage(roomKey, id) {
-      const msg = state.chats[roomKey].find(m => m.id === id);
-      if (!msg) return;
-      logAudit(roomKey, "BORRADO", msg);
-      state.chats[roomKey] = state.chats[roomKey].filter(m => m.id !== id);
-      saveDB();
-      renderChat(roomKey === "ooc" ? "ooc" : "salas");
+    function askDeleteMessage(roomLabel, id) {
+      pendingDelete = { roomLabel, id };
+      document.getElementById("modal-confirm-del").classList.remove("hidden");
     }
 
-    // IMAGEN OOC
+    function closeConfirmDelete() {
+      pendingDelete = null;
+      document.getElementById("modal-confirm-del").classList.add("hidden");
+    }
+
+    function confirmDeleteMessage() {
+      if (!pendingDelete) return;
+      const { roomLabel, id } = pendingDelete;
+      const list = getListByRoomLabel(roomLabel);
+      const msg = list.find(m => m.id === id);
+      if (msg) {
+        logAudit(roomLabel, "BORRADO", msg);
+        setListByRoomLabel(roomLabel, list.filter(m => m.id !== id));
+        saveDB();
+      }
+      closeConfirmDelete();
+      if (roomLabel === "ooc") renderOOC();
+      else renderActiveChat();
+    }
+
+    // IMAGEN Y AUDIO OOC
     function sendOOCImage(input) {
       const file = input.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        sendMessage("ooc", { type: "image", text: "", media: reader.result });
+        sendOOCMessage({ type: "image", text: "", media: reader.result });
         input.value = "";
       };
       reader.readAsDataURL(file);
     }
 
-    // AUDIO MICRÓFONO ESTILO WHATSAPP
     async function toggleRecording() {
       const btn = document.getElementById("btn-mic");
       const status = document.getElementById("rec-status");
-
       if (!isRecording) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -992,9 +1164,7 @@
           mediaRecorder.onstop = () => {
             const blob = new Blob(audioChunks, { type: "audio/webm" });
             const reader = new FileReader();
-            reader.onload = () => {
-              sendMessage("ooc", { type: "audio", text: "🎤 Nota de voz", media: reader.result });
-            };
+            reader.onload = () => sendOOCMessage({ type: "audio", text: "🎤 Nota de voz", media: reader.result });
             reader.readAsDataURL(blob);
             stream.getTracks().forEach(t => t.stop());
           };
@@ -1004,7 +1174,7 @@
           btn.textContent = "⏹ Detener y enviar";
           status.textContent = "● Grabando nota de voz...";
         } catch (err) {
-          status.textContent = "No se pudo acceder al micrófono (verificá permisos o HTTPS/localhost).";
+          alert("No se pudo acceder al micrófono. Verificá permisos HTTPS.");
         }
       } else {
         mediaRecorder.stop();
@@ -1015,7 +1185,7 @@
       }
     }
 
-    // DADOS MODAL
+    // DADOS
     function openDiceModal(target) {
       diceTarget = target;
       document.getElementById("dice-mod").value = 0;
@@ -1032,10 +1202,9 @@
       const roll = Math.floor(Math.random() * sides) + 1;
       const total = roll + mod;
       const modTxt = mod >= 0 ? `+${mod}` : `${mod}`;
-      sendMessage(diceTarget, {
-        type: "text",
-        text: `🎲 [TIRADA 1d${sides}${modTxt}] → Dado: ${roll} | Total: ${total}`
-      });
+      const payload = { type: "text", text: `🎲 [TIRADA 1d${sides}${modTxt}] → Dado: ${roll} | Total: ${total}` };
+      if (diceTarget === "ooc") sendOOCMessage(payload);
+      else sendRoomMessage(payload);
       closeDiceModal();
     }
 
@@ -1054,11 +1223,7 @@
 
     function renderCharAvatar(src) {
       const box = document.getElementById("char-avatar-box");
-      if (src) {
-        box.innerHTML = `<img src="${src}" style="width:100%;height:100%;object-fit:cover;" />`;
-      } else {
-        box.textContent = "SIN RETRATO";
-      }
+      box.innerHTML = src ? `<img src="${src}" style="width:100%;height:100%;object-fit:cover;" />` : "SIN RETRATO";
     }
 
     function uploadCharAvatar(input) {
@@ -1090,11 +1255,7 @@
     // ARCHIVO
     function renderArchive() {
       const list = document.getElementById("archive-list");
-      list.innerHTML = "";
-      if (state.archive.length === 0) {
-        list.innerHTML = `<div style="color:var(--fg-dim);">Todavía no hay archivos publicados por el admin.</div>`;
-        return;
-      }
+      list.innerHTML = state.archive.length ? "" : `<div style="color:var(--fg-dim);">Todavía no hay archivos publicados por el admin.</div>`;
       state.archive.forEach(item => {
         const div = document.createElement("div");
         div.className = "archive-item";
@@ -1115,28 +1276,19 @@
       const content = document.getElementById("arc-content").value.trim();
       const file = document.getElementById("arc-img").files[0];
       if (!title || !content) return;
-
       const finish = (imgData) => {
-        state.archive.unshift({
-          title,
-          content,
-          image: imgData || "",
-          date: new Date().toLocaleDateString("es-AR")
-        });
+        state.archive.unshift({ title, content, image: imgData || "", date: new Date().toLocaleDateString("es-AR") });
         saveDB();
         document.getElementById("arc-title").value = "";
         document.getElementById("arc-content").value = "";
         document.getElementById("arc-img").value = "";
         renderArchive();
       };
-
       if (file) {
         const reader = new FileReader();
         reader.onload = () => finish(reader.result);
         reader.readAsDataURL(file);
-      } else {
-        finish("");
-      }
+      } else finish("");
     }
 
     // CUENTA
@@ -1155,27 +1307,25 @@
       const newName = document.getElementById("acc-user").value.trim();
       const newPass = document.getElementById("acc-pass").value;
       const msg = document.getElementById("acc-msg");
-
       if (!newName) return;
       if (newName !== currentUser && state.users[newName]) {
         msg.style.color = "var(--danger)";
         msg.textContent = "Ese nombre ya está en uso.";
         return;
       }
-
       const data = state.users[currentUser];
       if (newPass) data.password = newPass;
-
       if (newName !== currentUser) {
         delete state.users[currentUser];
         data.username = newName;
         state.users[newName] = data;
-        Object.keys(state.chats).forEach(r => {
-          state.chats[r].forEach(m => { if (m.author === currentUser) m.author = newName; });
-        });
+        Object.keys(state.chats).forEach(r => state.chats[r].forEach(m => { if (m.author === currentUser) m.author = newName; }));
+        if (state.secretChats[currentUser]) {
+          state.secretChats[newName] = state.secretChats[currentUser];
+          delete state.secretChats[currentUser];
+        }
         currentUser = newName;
       }
-
       saveDB();
       document.getElementById("current-user-label").textContent = `Usuario: ${currentUser} (${data.role === "admin" ? "ADMIN" : "JUGADOR"})`;
       msg.style.color = "var(--fg)";
@@ -1194,11 +1344,9 @@
       document.getElementById("admin-invites").innerHTML = state.invites.length
         ? state.invites.map(c => `<div>• <strong>${c}</strong></div>`).join("")
         : "<span style='color:var(--fg-dim)'>No hay códigos activos.</span>";
-
       document.getElementById("admin-users").innerHTML = Object.keys(state.users)
         .map(u => `<div>• ${u} (${state.users[u].role})</div>`)
         .join("");
-
       const auditBox = document.getElementById("admin-audit-log");
       auditBox.innerHTML = state.auditLog.length
         ? state.auditLog.map(a => {
@@ -1230,16 +1378,19 @@
           if (parsed.users && parsed.chats) {
             state = parsed;
             saveDB();
+            alert("Backup restaurado correctamente.");
             renderAdmin();
-          }
-        } catch (e) {}
+          } else alert("El archivo JSON no tiene un formato válido.");
+        } catch (e) {
+          alert("Error leyendo el archivo JSON.");
+        }
       };
       reader.readAsText(file);
     }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
       }[m]));
     }
   </script>
